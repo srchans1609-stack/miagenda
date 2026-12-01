@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Document</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document</title>
+<style>
+  :root { --tinta:#22201C; --fondo:#FBF7F0; --acento:#B5532F; --suave:#EFE6D8; --linea:#D9CDB8; --ocre:#D9A441; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: var(--fondo); color: var(--tinta); line-height: 1.5; }
+  h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, dt, figure, blockquote, address { margin: 0; padding: 0; font-weight: normal; font-style: normal; }
+  ul, ol { list-style: none; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+  .cab { background: #fff; border-bottom: 3px solid var(--acento); }
+  .cab-in { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+  .logo { display: inline-block; line-height: 0; }
+  .menu .lista { display: flex; gap: 26px; font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; }
+  .menu a { text-decoration: none; padding: 6px 2px; border-bottom: 2px solid transparent; }
+  .menu a:hover, .menu a:focus-visible { border-bottom-color: var(--acento); }
+  .boton { display: inline-block; font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; background: var(--acento); color: #fff; text-decoration: none; padding: 11px 22px; border-radius: 4px; border: 0; cursor: pointer; }
+  .boton:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+  .boton.sec { background: transparent; color: var(--tinta); border: 2px solid var(--tinta); padding: 9px 20px; }
+
+  .hero { background: var(--suave); padding: 46px 0 50px; border-bottom: 1px solid var(--linea); }
+  .hero-t { font-size: 46px; line-height: 1.1; font-weight: bold; margin-bottom: 10px; }
+  .hero-s { font-size: 19px; margin-bottom: 22px; max-width: 560px; }
+  .pagina { display: grid; grid-template-columns: 1fr 290px; gap: 40px; padding-top: 38px; padding-bottom: 54px; align-items: start; }
+  .bloque { margin-bottom: 42px; }
+  .b-tit { font-size: 28px; font-weight: bold; line-height: 1.2; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--acento); }
+  .agenda { border-top: 1px solid var(--linea); }
+  .ev { padding: 12px 2px; border-bottom: 1px solid var(--linea); }
+  .f { display: inline-block; font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; color: var(--acento); text-transform: uppercase; letter-spacing: 1px; }
+  .ev-t { font-size: 20px; font-weight: bold; line-height: 1.25; }
+  .ev-d { font-size: 15px; color: #5A5247; }
+  .fichas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ficha { background: #fff; border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; padding-bottom: 14px; }
+  .ficha .img { margin-bottom: 12px; line-height: 0; }
+  .f-t { font-size: 19px; font-weight: bold; line-height: 1.2; padding: 0 16px 4px; }
+  .f-d { font-size: 15px; padding: 0 16px; color: #3F392F; }
+  .noticia { background: #fff; border-left: 5px solid var(--ocre); padding: 16px 20px; margin-bottom: 16px; }
+  .n-t { font-size: 22px; font-weight: bold; line-height: 1.25; margin-bottom: 2px; }
+  .n-f { display: inline-block; font-family: Arial, sans-serif; font-size: 13px; color: #6B6254; margin-bottom: 10px; }
+  .n-c { font-size: 16px; }
+  .n-c p { margin: 0 0 1.5em; }
+  .n-c p:last-child { margin-bottom: 0; }
+  .lateral { background: #fff; border: 1px solid var(--linea); border-top: 5px solid var(--acento); border-radius: 6px; padding: 20px 22px 24px; }
+  .l-tit { font-size: 22px; font-weight: bold; line-height: 1.2; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--acento); }
+  .h-fila { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linea); font-size: 15px; }
+  .h-h { font-family: Arial, sans-serif; font-weight: bold; font-size: 14px; text-align: right; margin: 0; }
+  .pie { background: var(--tinta); color: var(--fondo); }
+  .pie-in { padding-top: 28px; padding-bottom: 30px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: start; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.6; }
+  .pie-enl { display: flex; flex-direction: column; gap: 6px; }
+  .pie-enl a { color: var(--fondo); }
+</style>
+</head>
+<body>
+
+<header class="cab">
+  <div class="wrap cab-in">
+    <div class="logo"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20230%2052%22%20width%3D%22230%22%20height%3D%2252%22%3E%20%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%226%22%20fill%3D%22%23B5532F%22%2F%3E%20%3Cpath%20d%3D%22M12%2038%20V20%20L24%2012%20L36%2020%20V38%20Z%22%20fill%3D%22%23FBF7F0%22%2F%3E%20%3Crect%20x%3D%2220%22%20y%3D%2226%22%20width%3D%228%22%20height%3D%2212%22%20fill%3D%22%23B5532F%22%2F%3E%20%3Ctext%20x%3D%2258%22%20y%3D%2234%22%20font-family%3D%22Georgia%2C%20serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%20fill%3D%22%2322201C%22%3EAteneo%20Jarama%3C%2Ftext%3E%20%3C%2Fsvg%3E" alt="logo" width="230" height="52"></div>
+    <nav class="menu">
+      <ul class="lista">
+        <li class="mi"><a href="#agenda">Agenda</a></li>
+        <li class="mi"><a href="#talleres">Talleres</a></li>
+        <li class="mi"><a href="#noticias">Noticias</a></li>
+        <li class="mi"><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-t">Cultura cerca de casa</div>
+    <div class="hero-s">Teatro, música y talleres en la Sierra Norte, todo el año.</div>
+    <div class="boton" onclick="location.hash='agenda'">Ver la agenda</div>
+  </div>
+</div>
+
+<div class="wrap pagina">
+
+  <div class="cont">
+
+    <div class="bloque" id="agenda">
+      <div class="b-tit">Agenda de la semana</div>
+      <div class="agenda">
+        <div class="ev">
+          <span class="f">Vie 4 dic · 20:00</span>
+          <div class="ev-t">Concierto de guitarra clásica</div>
+          <div class="ev-d">Sala principal · Entrada libre hasta completar aforo</div>
+        </div>
+        <div class="ev">
+          <span class="f">Sáb 5 dic · 12:00</span>
+          <div class="ev-t">Cuentacuentos para familias</div>
+          <div class="ev-d">Biblioteca infantil · Para niños de 4 a 9 años</div>
+        </div>
+        <div class="ev">
+          <span class="f">Mié 9 dic · 19:00</span>
+          <div class="ev-t">Charla: cómo mirar un cuadro</div>
+          <div class="ev-d">Sala de exposiciones · Con la historiadora Lucía Vega</div>
+        </div>
+        <div class="ev">
+          <span class="f">Vie 11 dic · 21:00</span>
+          <div class="ev-t">Teatro de aficionados: Los vecinos del tercero</div>
+          <div class="ev-d">Sala principal · Entradas a 4 €</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque" id="talleres">
+      <div class="b-tit">Talleres de invierno</div>
+      <div class="fichas">
+        <div class="ficha">
+          <div class="img"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20240%22%20width%3D%22400%22%20height%3D%22240%22%3E%20%3Crect%20width%3D%22400%22%20height%3D%22240%22%20fill%3D%22%23EBD9C4%22%2F%3E%3Cellipse%20cx%3D%22130%22%20cy%3D%22130%22%20rx%3D%2246%22%20ry%3D%2252%22%20fill%3D%22%238B3A18%22%2F%3E%3Crect%20x%3D%22104%22%20y%3D%2280%22%20width%3D%2252%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%236B2D12%22%2F%3E%20%3Ccircle%20cx%3D%22300%22%20cy%3D%2270%22%20r%3D%2234%22%20fill%3D%22%23D9A441%22%2F%3E%20%3Cpath%20d%3D%22M0%20200%20C80%20150%20160%20190%20240%20160%20C310%20135%20360%20170%20400%20150%20V240%20H0%20Z%22%20fill%3D%22%23B5532F%22%2F%3E%3C%2Fsvg%3E" alt="IMG_0231.jpg" width="400" height="240"></div>
+          <div class="f-t">Cerámica para todos</div>
+          <div class="f-d">Martes de 18:00 a 20:00</div>
+          <div class="f-d"><b>Plazas:</b> 12</div>
+        </div>
+        <div class="ficha">
+          <div class="img"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20240%22%20width%3D%22400%22%20height%3D%22240%22%3E%20%3Crect%20width%3D%22400%22%20height%3D%22240%22%20fill%3D%22%23D5E4EC%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%2290%22%20width%3D%22120%22%20height%3D%2276%22%20rx%3D%228%22%20fill%3D%22%2322201C%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22128%22%20r%3D%2224%22%20fill%3D%22%238FB3C9%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22128%22%20r%3D%2212%22%20fill%3D%22%2322201C%22%2F%3E%20%3Ccircle%20cx%3D%22300%22%20cy%3D%2270%22%20r%3D%2234%22%20fill%3D%22%23F4EFE3%22%2F%3E%20%3Cpath%20d%3D%22M0%20200%20C80%20150%20160%20190%20240%20160%20C310%20135%20360%20170%20400%20150%20V240%20H0%20Z%22%20fill%3D%22%233E6E8A%22%2F%3E%3C%2Fsvg%3E" alt="foto" width="400" height="240"></div>
+          <div class="f-t">Fotografía con el móvil</div>
+          <div class="f-d">Jueves de 17:30 a 19:00</div>
+          <div class="f-d"><b>Plazas:</b> 15</div>
+        </div>
+        <div class="ficha">
+          <div class="img"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20240%22%20width%3D%22400%22%20height%3D%22240%22%3E%20%3Crect%20width%3D%22400%22%20height%3D%22240%22%20fill%3D%22%23E8DCC0%22%2F%3E%3Cg%20fill%3D%22%2322201C%22%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22110%22%20r%3D%2214%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22100%22%20r%3D%2214%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22110%22%20r%3D%2214%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%22124%22%20width%3D%2224%22%20height%3D%2246%22%2F%3E%3Crect%20x%3D%22148%22%20y%3D%22114%22%20width%3D%2224%22%20height%3D%2256%22%2F%3E%3Crect%20x%3D%22198%22%20y%3D%22124%22%20width%3D%2224%22%20height%3D%2246%22%2F%3E%3C%2Fg%3E%20%3Ccircle%20cx%3D%22300%22%20cy%3D%2270%22%20r%3D%2234%22%20fill%3D%22%23B5532F%22%2F%3E%20%3Cpath%20d%3D%22M0%20200%20C80%20150%20160%20190%20240%20160%20C310%20135%20360%20170%20400%20150%20V240%20H0%20Z%22%20fill%3D%22%236B5B3A%22%2F%3E%3C%2Fsvg%3E" width="400" height="240"></div>
+          <div class="f-t">Coro del Ateneo</div>
+          <div class="f-d">Miércoles de 20:00 a 21:30</div>
+          <div class="f-d"><b>Plazas:</b> 30</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque" id="noticias">
+      <div class="b-tit">Noticias</div>
+      <div class="noticia">
+        <div class="n-t">La exposición de grabados prorroga hasta enero</div>
+        <span class="n-f">12 de noviembre de 2026</span>
+        <div class="n-c">Debido a la buena acogida, la muestra de grabados de la Sierra Norte seguirá abierta durante todo el mes de diciembre y enero.<br><br>La entrada sigue siendo gratuita y se mantienen las <b>visitas guiadas de los sábados</b> a las 11:00, que conviene reservar con antelación. Los grupos escolares pueden pedir hora en <i>conserjería</i>.</div>
+      </div>
+      <div class="noticia">
+        <div class="n-t">Abierta la inscripción a los talleres de invierno</div>
+        <span class="n-f">20 de noviembre de 2026</span>
+        <div class="n-c">Desde esta semana se puede reservar plaza en cerámica, fotografía con el móvil y el coro del Ateneo.<br><br>Las plazas se asignan por orden de inscripción y hay <b>lista de espera</b> si el taller se llena. Los socios tienen prioridad durante los primeros siete días.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="lateral">
+    <div class="l-tit">Horario</div>
+    <div class="horario">
+      <div class="h-fila"><span class="h-d">Lunes a viernes</span><span class="h-h">9:00–21:00</span></div>
+      <div class="h-fila"><span class="h-d">Sábados</span><span class="h-h">10:00–14:00</span></div>
+      <div class="h-fila"><span class="h-d">Domingos y festivos</span><span class="h-h">Cerrado</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="pie" id="contacto">
+  <div class="wrap pie-in">
+    <div class="pie-dir">Ateneo Jarama<br>Calle Mayor, 12 · 19000 Guadalajara<br>info@ateneojarama.example · 600 000 000</div>
+    <div class="pie-enl">
+      <a href="#">Aviso legal</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
