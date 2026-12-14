@@ -1,0 +1,16 @@
+2026-11-30 09:26:14.016163+01:00 jdbc[14]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "INCIDENCIA" no encontrada
+Table "INCIDENCIA" not found; SQL statement:
+SELECT * FROM INCIDENCIA [42102-240]
+2026-11-30 09:26:47.904000+01:00 jdbc[14]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "INCIDENCIA" no encontrada
+Table "INCIDENCIA" not found; SQL statement:
+SELECT * FROM INCIDENCIA [42102-240]
+2026-11-30 09:38:55.761974+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "[*]```[cite: 4, 5, 6, 13, 18, 19, 36, 46, 82]\000d\000a\000d\000a*(Tip: si ves que H2 ejecuta solo una sentencia cada vez, selecciona un bloque o ejecuta primero los técnicos, luego las categorías y luego las incidencias.)*[cite: 46, 82]\000d\000a\000d\000a¿Te los inserta bien al darle a **Run**?"
+Syntax error in SQL statement "[*]```[cite: 4, 5, 6, 13, 18, 19, 36, 46, 82]\000d\000a\000d\000a*(Tip: si ves que H2 ejecuta solo una sentencia cada vez, selecciona un bloque o ejecuta primero los técnicos, luego las categorías y luego las incidencias.)*[cite: 46, 82]\000d\000a\000d\000a¿Te los inserta bien al darle a **Run**?"; SQL statement:
+```[cite: 4, 5, 6, 13, 18, 19, 36, 46, 82]
+
+*(Tip: si ves que H2 ejecuta solo una sentencia cada vez, selecciona un bloque o ejecuta primero los técnicos, luego las categorías y luego las incidencias.)*[cite: 46, 82]
+
+¿Te los inserta bien al darle a **Run**? [42000-240]
